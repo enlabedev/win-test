@@ -23,12 +23,16 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        $roles = ["asesor","almacen", "tecnico"];
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'worker_id' => rand(100000000,999999999),
+            'phone_number' => rand(100000000,999999999),
+            'role' => array_rand($roles)
         ];
     }
 
